@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Don't Press The Button!</title>
+
+    <style>
+        body {
+            background: linear-gradient(to right, #2193b0, #6dd5ed);
+            font-family: Arial, sans-serif;
+            text-align: center;
+            color: white;
+            padding: 30px;
+        }
+
+        h1 {
+            font-size: 45px;
+            text-shadow: 3px 3px black;
+        }
+
+        p {
+            font-size: 20px;
+        }
+
+        #button {
+            background-color: red;
+            color: white;
+            border: 5px solid darkred;
+            border-radius: 50px;
+            padding: 25px 50px;
+            font-size: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 8px darkred;
+        }
+
+        #button:hover {
+            background-color: crimson;
+        }
+
+        #result {
+            display: none;
+            background-color: white;
+            color: black;
+            padding: 20px;
+            margin: 30px auto;
+            border-radius: 20px;
+            max-width: 500px;
+        }
+
+        #result img {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 15px;
+        }
+
+        #result video {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 15px;
+        }
+
+        #close {
+            background-color: #2196f3;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1> DON'T PRESS THE BUTTON! </h1>
+
+    <p>HAY NAKU..</p>
+
+    <h2> WARNING: BAWAL PINDUTIN! </h2>
+
+    <button id="button" onclick="prank()">
+        DON'T PRESS ME!
+    </button>
+
+    <div id="result">
+        <h1 id="message"></h1>
+
+        <img id="meme" src="" alt="Funny meme" style="display:none;">
+
+       
+        <video id="video" controls autoplay loop style="display:none;">
+            <source src="lala.mp4" type="video/mp4">
+        </video>
+
+
+        <br><br>
+
+        <button id="close" onclick="closePrank()">
+            HAHAHA! CLOSE 
+        </button>
+    </div>
+
+    <script>
+        var clicks = 0;
+
+        var messages = [
+            "PRE, TAMA NA HAHAHA! ",
+            "SABI NANG WAG PINDUTIN EH! ",
+            "KUMAG KA TALAGA?!",
+            "YOU HAVE BEEN PRANKED! ",
+            "ANO BA YAN PRE HAHAHA!",
+            "CONGRATULATIONS! UTO-UTO KA! "
+        ];
+
+        var memes = [
+            "1.png",
+            "2.png",
+            "3.png",
+        ];
+
+        function prank() {
+            clicks++;
+
+            var randomMessage =
+                Math.floor(Math.random() * messages.length);
+
+            document.getElementById("message").innerHTML =
+                messages[randomMessage];
+
+            document.getElementById("result").style.display = "block";
+
+            var meme = document.getElementById("meme");
+            var video = document.getElementById("video");
+
+        
+            var random = Math.floor(Math.random() * 2);
+
+            if (random == 0) {
+                meme.src = memes[
+                    Math.floor(Math.random() * memes.length)
+                ];
+
+                meme.style.display = "block";
+                video.style.display = "none";
+                video.pause();
+            } else {
+                meme.style.display = "none";
+                video.style.display = "block";
+            }
+
+            
+            if (clicks >= 3) {
+                var button = document.getElementById("button");
+
+                button.style.position = "absolute";
+
+                button.style.left =
+                    Math.random() * (window.innerWidth - 200) + "px";
+
+                button.style.top =
+                    Math.random() * (window.innerHeight - 100) + "px";
+            }
+        }
+
+        function closePrank() {
+            document.getElementById("result").style.display = "none";
+
+            document.getElementById("video").pause();
+        }
+    </script>
+
+</body>
+</html>
